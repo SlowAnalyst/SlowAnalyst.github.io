@@ -3,7 +3,7 @@ layout: post
 title: "스마트폰 스테레오 마이크로 소리의 방향을 재려다 알게 된 것"
 summary: "iPhone과 Apple Watch의 마이크만으로 소리의 방향을 찾는 앱을 만들었다. 모의실험에서는 동작했고 기기에서는 동작하지 않았다. 그 원인을 측정으로 좁힌 기록이다."
 author: dps0340
-date: '2026-12-10 12:00:00 +0900'
+date: '2026-12-10 00:10:00 +0900'
 category: ['learning']
 thumbnail: /assets/img/posts/default.png
 keywords: ios, watchos, audio, microphone array, tdoa, measurement
