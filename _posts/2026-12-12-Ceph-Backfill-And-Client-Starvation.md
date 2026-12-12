@@ -3,7 +3,7 @@ layout: post
 title: "Ceph 백필 중에 클라이언트의 처리량은 얼마나 줄어드는가"
 summary: "백필 전체로 보면 클라이언트가 목표의 101%를 처리했다. 그런데 33초 동안은 줄곧 목표의 절반에도 못 미쳤다. 작은 NVMe 클러스터에서 백필 수와 mClock의 복구 상한을 바꿔 가며 클라이언트의 처리량과 백필 시간을 쟀다."
 author: dps0340
-date: '2026-12-13 10:00:00 +0900'
+date: '2026-12-12 22:00:00 +0900'
 category: ['learning']
 thumbnail: /assets/img/posts/default.png
 keywords: devops, ceph, rados, nvme, backfill, mclock, bluestore, rook
