@@ -85,6 +85,8 @@ CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -o ceph-drift .
 kubectl -n rook-ceph get pods
 ```
 
+Go가 없으면 [릴리스 페이지](https://github.com/DPS0340/ceph-benchmark/releases/tag/ceph-drift-v0.1.0)에서 미리 만든 `ceph-drift-linux-amd64`나 `ceph-drift-linux-arm64`를 받아 `ceph-drift`로 이름을 바꿔 쓴다.
+
 목록에서 `ceph` 명령을 쓸 수 있는 툴박스 파드의 이름을 찾아 아래의 `toolbox`에 넣는다.
 
 ```
@@ -241,6 +243,7 @@ F5와 F6은 검사할 때 값이 남아 있지 않아 집계에서 뺐다. 프�
 
 ## References
 * [ceph-drift 소스 코드와 사용법](https://github.com/DPS0340/ceph-benchmark/tree/main/tools/ceph-drift)
+* [ceph-drift v0.1.0 릴리스](https://github.com/DPS0340/ceph-benchmark/releases/tag/ceph-drift-v0.1.0)
 * [Ceph 백필 중에 클라이언트의 처리량은 얼마나 줄어드는가](/blog/Ceph-Backfill-And-Client-Starvation)
 * [Ceph 트래커 84391](https://tracker.ceph.com/issues/84391)
 * [Ceph 풀 리퀘스트 75242](https://github.com/ceph/ceph/pull/75242)
