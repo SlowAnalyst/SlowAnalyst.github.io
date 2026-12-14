@@ -194,7 +194,7 @@ Ceph 20.2.4에서 두 설정을 지우는 순서를 바꿔 봤다(실험 V). 매
 
 `ceph-drift`는 내장 프로파일이면 그 프로파일의 클래스별 상한을 본다. `custom`이면 OSD가 보고한 해당 클래스의 상한을 본다. 가령 `balanced`에서 복구 클래스의 상한은 0이다. 그런데도 대기 중인 복구 요청의 `top_req`에 0보다 큰 상한 태그가 있으면 `stale-scheduler-limit` 오류를 낸다.
 
-이 동작은 [Ceph 트래커 84391](https://tracker.ceph.com/issues/84391)로 보고했다. Ceph 20.2 계열을 고치는 [풀 리퀘스트 75242](https://github.com/ceph/ceph/pull/75242)도 올렸다.
+이 동작은 [Ceph 트래커 84391](https://tracker.ceph.com/issues/84391)로 보고했다. Ceph 20.2 계열을 고치는 [풀 리퀘스트 75242](https://github.com/ceph/ceph/pull/75242)도 올렸다. 뒤에서 보듯 새로 만든 19.2.7 클러스터에서도 같은 일이 생겨서, 19.2 계열을 고치는 [풀 리퀘스트 75320](https://github.com/ceph/ceph/pull/75320)도 올렸다.
 
 ## 일부러 어긋나게 하면 찾아내는가
 12월 13일에 같은 시험 클러스터(Ceph 20.2.4, OSD 세 개)에서 mClock 프로파일을 `balanced`로 두고 시작했다. 설정을 하나씩 일부러 어긋나게 했다. `ceph-drift`를 돌린 뒤 설정을 원래대로 돌려놓았다. 각 경우를 세 번씩 되풀이했다.
@@ -255,7 +255,7 @@ OSD 세 개가 같은 네 항목을 파일에서 읽었다. 앞의 시험 클러
 
 백필을 시작하고 20초 뒤에는 Ceph 19.2.7과 20.2.5의 다섯 경우 모두 `stale-scheduler-limit` 오류가 났다. 40초 뒤에는 백필이 끝나 이 오류가 한 건도 나오지 않았다.
 
-L4에서도 `ceph-drift`는 Ceph 21의 큐를 읽었다. Ceph 21은 클래스 번호 뒤에 `(background_recovery)`처럼 이름을 덧붙이지만, 나머지 형식은 같다. 20초 뒤 큐에는 기다리는 복구 요청이 없었다. OSD 세 개 모두 복구 클래스 기록의 상한 태그가 0이었다. 다른 다섯 경우에는 이 태그가 0보다 컸다. 실험 V에서처럼 Ceph 21.2.0은 지운 상한을 남기지 않았다. Ceph 18은 이 arm64 가상 머신에서 `ceph-osd --mkfs`를 실행하다가 세그멘테이션 오류가 나서 시험하지 못했다.
+L4에서도 `ceph-drift`는 Ceph 21의 큐를 읽었다. Ceph 21은 클래스 번호 뒤에 `(background_recovery)`처럼 이름을 덧붙이지만, 나머지 형식은 같다. 20초 뒤 큐에는 기다리는 복구 요청이 없었다. 그래서 오류도 나오지 않았다. 이것만으로는 상한이 사라졌다고 말할 수 없다. 다만 OSD 세 개 모두 복구 클래스의 `prev_tag`가 0이었다. OSD가 뜬 뒤로 상한 태그를 받은 복구 요청이 하나도 없었다는 뜻이다. 실험 V에서 Ceph 21.2.0이 지운 상한을 남기지 않은 것과 맞는다. Ceph 18은 이 arm64 가상 머신에서 `ceph-osd --mkfs`를 실행하다가 세그멘테이션 오류가 나서 시험하지 못했다.
 
 ## 검사의 한계
 * mon에서 적용 대상을 호스트나 장치 클래스로 좁히는 조건을 마스크라고 한다. `ceph-drift`는 `host:`, `class:` 같은 마스크가 붙은 항목을 건너뛴다.
@@ -280,3 +280,4 @@ L4에서도 `ceph-drift`는 Ceph 21의 큐를 읽었다. Ceph 21은 클래스 �
 * [Ceph 백필 중에 클라이언트의 처리량은 얼마나 줄어드는가](/blog/Ceph-Backfill-And-Client-Starvation)
 * [Ceph 트래커 84391](https://tracker.ceph.com/issues/84391)
 * [Ceph 풀 리퀘스트 75242](https://github.com/ceph/ceph/pull/75242)
+* [Ceph 풀 리퀘스트 75320](https://github.com/ceph/ceph/pull/75320)
